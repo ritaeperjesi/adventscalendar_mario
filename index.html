@@ -53,6 +53,11 @@ footer{margin-top:22px;font-size:13px;color:var(--muted)}
 .note a.link{display:inline-block;margin-top:16px;color:var(--ink);font-weight:500}
 .close{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;font:300 28px/1 Inter,sans-serif;color:var(--ink);cursor:pointer}
 .close:focus-visible{outline:2px solid var(--ink)}
+.photo,.photos img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:#fff;display:none;align-items:center;justify-content:center;padding:12px;z-index:30;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border:1px solid var(--ink)}
+.lightbox .close{position:fixed;top:10px;right:10px;background:#fff;border-radius:50%}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;transition:.25s;pointer-events:none;white-space:nowrap;z-index:20}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){.dot{transition:none}.shake .dot{animation:none}}
@@ -73,13 +78,14 @@ footer{margin-top:22px;font-size:13px;color:var(--muted)}
   <div class="note">
     <button class="close" id="close" aria-label="Close">×</button>
     <div class="top"><span class="badge" id="badge"></span><span class="meta" id="meta"></span></div>
-    <img class="photo" id="notePhoto" alt="" hidden>
+    <img class="photo" id="notePhoto" alt="" tabindex="0" hidden>
     <div class="photos" id="notePhotos" hidden></div>
     <h2 id="noteTitle"></h2>
     <p id="noteText"></p>
     <a class="link" id="noteLink" target="_blank" rel="noopener" hidden>Open it →</a>
   </div>
 </div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo"><img id="lbImg" alt=""><button class="close" id="lbClose" aria-label="Close photo">×</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -151,7 +157,7 @@ function show(n){
   if(it.photo){ ph.src = it.photo; ph.alt = it.title; ph.hidden = false; } else { ph.hidden = true; ph.removeAttribute('src'); }
   const pw = document.getElementById('notePhotos');
   pw.innerHTML = '';
-  if(it.photos){ it.photos.forEach(p => { const im = document.createElement('img'); im.src = p.src; im.alt = it.title; pw.append(im); }); pw.hidden = false; } else { pw.hidden = true; }
+  if(it.photos){ it.photos.forEach(p => { const im = document.createElement('img'); im.src = p.src; im.alt = it.title; im.tabIndex = 0; pw.append(im); }); pw.hidden = false; } else { pw.hidden = true; }
   const a = document.getElementById('noteLink');
   if(it.link){ a.href = it.link; a.textContent = it.linkText || 'Open it \u2192'; a.hidden = false; } else { a.hidden = true; }
   overlay.classList.add('on'); closeBtn.focus();
@@ -159,7 +165,17 @@ function show(n){
 function hide(){ overlay.classList.remove('on'); if(last) last.focus(); }
 closeBtn.addEventListener('click', hide);
 overlay.addEventListener('click', e => { if(e.target===overlay) hide(); });
-document.addEventListener('keydown', e => { if(e.key==='Escape' && overlay.classList.contains('on')) hide(); });
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+let lastPhoto = null;
+function openPhoto(img){ lastPhoto = img; lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('on'); document.getElementById('lbClose').focus(); }
+function closePhoto(){ lb.classList.remove('on'); if(lastPhoto) lastPhoto.focus(); }
+overlay.addEventListener('click', e => { const img = e.target.closest('.photo, .photos img'); if(img) openPhoto(img); });
+lb.addEventListener('click', closePhoto);
+document.addEventListener('keydown', e => {
+  if(e.key!=='Escape') return;
+  if(lb.classList.contains('on')) closePhoto();
+  else if(overlay.classList.contains('on')) hide();
+});
 
 const toast = document.getElementById('toast');
 let tt;
