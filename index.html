@@ -39,15 +39,15 @@ h1{font-weight:400;font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacin
 .shake .dot{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6%)}75%{transform:translateX(6%)}}
 footer{margin-top:22px;font-size:13px;color:var(--muted)}
-.overlay{position:fixed;inset:0;background:rgba(255,255,255,.86);display:none;place-items:center;padding:18px;z-index:10;overflow-y:auto}
-.overlay.on{display:grid}
-.note{position:relative;width:min(440px,100%);background:#fff;border:1px solid var(--ink);padding:28px 26px 30px}
+.overlay{position:fixed;inset:0;background:rgba(255,255,255,.86);display:none;padding:18px;z-index:10;overflow-y:auto}
+.overlay.on{display:flex}
+.note{position:relative;margin:auto;width:min(440px,100%);background:#fff;border:1px solid var(--ink);padding:28px 26px 30px}
 .note .top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .badge{width:56px;height:56px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:22px;flex:none}
 .meta{font-size:14px;color:var(--muted);line-height:1.35}
 .meta b{display:block;color:var(--ink);font-weight:500;font-size:15px}
 .photo{display:block;width:auto;max-width:100%;height:auto;max-height:58vh;margin:0 auto 18px;border:1px solid var(--ink)}
-.photos{display:flex;gap:8px;margin:0 0 18px}.photos img{display:block;width:100%;height:auto;min-width:0;border:1px solid var(--ink)}
+.photos{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 18px}.photos img{display:block;width:auto;max-width:100%;height:auto;max-height:52vh;border:1px solid var(--ink)}
 .note h2{font-weight:500;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
 .note p{font-size:18px;line-height:1.5;margin:0}
 .note a.link{display:inline-block;margin-top:16px;color:var(--ink);font-weight:500}
@@ -151,7 +151,7 @@ function show(n){
   if(it.photo){ ph.src = it.photo; ph.alt = it.title; ph.hidden = false; } else { ph.hidden = true; ph.removeAttribute('src'); }
   const pw = document.getElementById('notePhotos');
   pw.innerHTML = '';
-  if(it.photos){ it.photos.forEach(p => { const im = document.createElement('img'); im.src = p.src; im.alt = it.title; im.style.flex = p.r + ' 1 0'; im.style.aspectRatio = p.r; pw.append(im); }); pw.hidden = false; } else { pw.hidden = true; }
+  if(it.photos){ it.photos.forEach(p => { const im = document.createElement('img'); im.src = p.src; im.alt = it.title; pw.append(im); }); pw.hidden = false; } else { pw.hidden = true; }
   const a = document.getElementById('noteLink');
   if(it.link){ a.href = it.link; a.textContent = it.linkText || 'Open it \u2192'; a.hidden = false; } else { a.hidden = true; }
   overlay.classList.add('on'); closeBtn.focus();
