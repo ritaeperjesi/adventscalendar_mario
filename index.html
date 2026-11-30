@@ -88,7 +88,7 @@ const COLORS = ['--red','--blue','--yellow','--pink','--green','--orange','--tan
 // Edit the notes here. kind: "A note" | "A coupon" | "A memory" | "A little mission". link and photo (e.g. 'images/day2.jpg') are optional.
 const DAYS = [
  {kind:'A memory', title:'First', text:'I think this is the first photo about us together. I\u2019m very glad that I invited you to our roof and to my life!', photo:'images/day1.jpg'},
- {kind:'A coupon', title:'Breakfast in bed', text:'Good for one breakfast in bed, cooked by me, any weekend in December.'},
+ {kind:'A song', title:'Lovely', text:'Here is a song that I think you would find too boring, but I find it funny, and I\u2019m making the calendar, so here we are. I hope you find it at least a bit funny too. Maybe we should listen to music together more, I really liked it when we were driving from Tulum to Cancun and we were always switching who is choosing the song.', link:'https://www.youtube.com/watch?v=ysDwR5SIR1Q', linkText:'Listen on YouTube \u2192'},
  {kind:'A memory', title:'Our first date', text:'Tonight, tell me what you remember about our first date and I’ll tell you mine. Let’s see whose version is more flattering.'},
  {kind:'A little mission', title:'Worst selfie', text:'Send me the worst selfie you can take today. I’ll send one back.'},
  {kind:'A note', title:'Things I love, part 1', text:'The way you laugh at your own jokes before you even finish telling them.'},
@@ -148,7 +148,7 @@ function show(n){
   const ph = document.getElementById('notePhoto');
   if(it.photo){ ph.src = it.photo; ph.alt = it.title; ph.hidden = false; } else { ph.hidden = true; ph.removeAttribute('src'); }
   const a = document.getElementById('noteLink');
-  if(it.link){ a.href = it.link; a.hidden = false; } else { a.hidden = true; }
+  if(it.link){ a.href = it.link; a.textContent = it.linkText || 'Open it \u2192'; a.hidden = false; } else { a.hidden = true; }
   overlay.classList.add('on'); closeBtn.focus();
 }
 function hide(){ overlay.classList.remove('on'); if(last) last.focus(); }
