@@ -38,13 +38,14 @@ h1{font-weight:400;font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacin
 .shake .dot{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6%)}75%{transform:translateX(6%)}}
 footer{margin-top:22px;font-size:13px;color:var(--muted)}
-.overlay{position:fixed;inset:0;background:rgba(255,255,255,.86);display:none;place-items:center;padding:18px;z-index:10}
+.overlay{position:fixed;inset:0;background:rgba(255,255,255,.86);display:none;place-items:center;padding:18px;z-index:10;overflow-y:auto}
 .overlay.on{display:grid}
 .note{position:relative;width:min(440px,100%);background:#fff;border:1px solid var(--ink);padding:28px 26px 30px}
 .note .top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .badge{width:56px;height:56px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:22px;flex:none}
 .meta{font-size:14px;color:var(--muted);line-height:1.35}
 .meta b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.photo{display:block;width:100%;height:auto;max-height:58vh;object-fit:cover;margin:0 0 18px;border:1px solid var(--ink)}
 .note h2{font-weight:500;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
 .note p{font-size:18px;line-height:1.5;margin:0}
 .note a.link{display:inline-block;margin-top:16px;color:var(--ink);font-weight:500}
@@ -68,6 +69,7 @@ footer{margin-top:22px;font-size:13px;color:var(--muted)}
   <div class="note">
     <button class="close" id="close" aria-label="Close">×</button>
     <div class="top"><span class="badge" id="badge"></span><span class="meta" id="meta"></span></div>
+    <img class="photo" id="notePhoto" alt="" hidden>
     <h2 id="noteTitle"></h2>
     <p id="noteText"></p>
     <a class="link" id="noteLink" target="_blank" rel="noopener" hidden>Open it →</a>
@@ -80,9 +82,9 @@ footer{margin-top:22px;font-size:13px;color:var(--muted)}
 const YEAR = 2026;
 const TZ = 'Europe/Budapest';
 const COLORS = ['--red','--blue','--yellow','--pink','--green','--orange','--tan','--lime'];
-// Edit the notes here. kind: "A note" | "A coupon" | "A memory" | "A little mission". link is optional.
+// Edit the notes here. kind: "A note" | "A coupon" | "A memory" | "A little mission". link and photo (e.g. 'images/day2.jpg') are optional.
 const DAYS = [
- {kind:'A note', title:'Day one', text:'I made you a calendar instead of buying one with chocolate in it, so every morning until Christmas you get a little piece of me. (There may also be chocolate.)'},
+ {kind:'A memory', title:'Our first photo', text:'I think this is the first photo about us together. I\u2019m very glad that I invited you to our roof and to my life!', photo:'images/day1.jpg'},
  {kind:'A coupon', title:'Breakfast in bed', text:'Good for one breakfast in bed, cooked by me, any weekend in December.'},
  {kind:'A memory', title:'Our first date', text:'Tonight, tell me what you remember about our first date and I’ll tell you mine. Let’s see whose version is more flattering.'},
  {kind:'A little mission', title:'Worst selfie', text:'Send me the worst selfie you can take today. I’ll send one back.'},
@@ -148,6 +150,8 @@ function show(n){
   document.getElementById('meta').append(it.kind);
   document.getElementById('noteTitle').textContent = it.title;
   document.getElementById('noteText').textContent = it.text;
+  const ph = document.getElementById('notePhoto');
+  if(it.photo){ ph.src = it.photo; ph.alt = it.title; ph.hidden = false; } else { ph.hidden = true; ph.removeAttribute('src'); }
   const a = document.getElementById('noteLink');
   if(it.link){ a.href = it.link; a.hidden = false; } else { a.hidden = true; }
   overlay.classList.add('on'); closeBtn.focus();
