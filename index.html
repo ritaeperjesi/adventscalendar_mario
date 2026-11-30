@@ -47,6 +47,7 @@ footer{margin-top:22px;font-size:13px;color:var(--muted)}
 .meta{font-size:14px;color:var(--muted);line-height:1.35}
 .meta b{display:block;color:var(--ink);font-weight:500;font-size:15px}
 .photo{display:block;width:auto;max-width:100%;height:auto;max-height:58vh;margin:0 auto 18px;border:1px solid var(--ink)}
+.photos{display:flex;gap:8px;margin:0 0 18px}.photos img{display:block;width:100%;height:auto;min-width:0;border:1px solid var(--ink)}
 .note h2{font-weight:500;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
 .note p{font-size:18px;line-height:1.5;margin:0}
 .note a.link{display:inline-block;margin-top:16px;color:var(--ink);font-weight:500}
@@ -73,6 +74,7 @@ footer{margin-top:22px;font-size:13px;color:var(--muted)}
     <button class="close" id="close" aria-label="Close">×</button>
     <div class="top"><span class="badge" id="badge"></span><span class="meta" id="meta"></span></div>
     <img class="photo" id="notePhoto" alt="" hidden>
+    <div class="photos" id="notePhotos" hidden></div>
     <h2 id="noteTitle"></h2>
     <p id="noteText"></p>
     <a class="link" id="noteLink" target="_blank" rel="noopener" hidden>Open it →</a>
@@ -85,12 +87,12 @@ footer{margin-top:22px;font-size:13px;color:var(--muted)}
 const YEAR = 2026;
 const TZ = 'Europe/Budapest';
 const COLORS = ['--red','--blue','--yellow','--pink','--green','--orange','--tan','--lime'];
-// Edit the notes here. kind: "A note" | "A coupon" | "A memory" | "A little mission". link and photo (e.g. 'images/day2.jpg') are optional.
+// Edit the notes here. kind: "A note" | "A coupon" | "A memory" | "A little mission". link, photo (e.g. 'images/day2.jpg') and photos (several, each {src, r: width/height}) are optional.
 const DAYS = [
  {kind:'A memory', title:'First', text:'I think this is the first photo about us together. I\u2019m very glad that I invited you to our roof and to my life!', photo:'images/day1.jpg'},
  {kind:'A song', title:'Lovely', text:'Here is a song that I think you would find too boring, but I find it funny, and I\u2019m making the calendar, so here we are. I hope you find it at least a bit funny too. Maybe we should listen to music together more, I really liked it when we were driving from Tulum to Cancun and we were always switching who is choosing the song.', link:'https://www.youtube.com/watch?v=ysDwR5SIR1Q', linkText:'Listen on YouTube \u2192'},
  {kind:'A memory', title:'It is too cold', text:'I know you are not a big fan of winter, but I’m really looking forward to show you more of the winter around here, I find it very beautiful!', photo:'images/day3.jpg'},
- {kind:'A little mission', title:'Worst selfie', text:'Send me the worst selfie you can take today. I’ll send one back.'},
+ {kind:'A memory', title:'It is too hot', text:'I hope we will have many many more chances to watch together the sky doing extraordinary things!', photos:[{src:'images/day4a.jpg', r:1.478},{src:'images/day4b.jpg', r:0.676}]},
  {kind:'A note', title:'Things I love, part 1', text:'The way you laugh at your own jokes before you even finish telling them.'},
  {kind:'A little mission', title:'Happy Mikulás', text:'Put your boots by the window tonight and see what turns up by morning.'},
  {kind:'A little mission', title:'Cocoa night', text:'Tonight: hot chocolate and the cheesiest Christmas film we can find. You pick the film, I’ll make the cocoa.'},
@@ -147,6 +149,9 @@ function show(n){
   document.getElementById('noteText').textContent = it.text;
   const ph = document.getElementById('notePhoto');
   if(it.photo){ ph.src = it.photo; ph.alt = it.title; ph.hidden = false; } else { ph.hidden = true; ph.removeAttribute('src'); }
+  const pw = document.getElementById('notePhotos');
+  pw.innerHTML = '';
+  if(it.photos){ it.photos.forEach(p => { const im = document.createElement('img'); im.src = p.src; im.alt = it.title; im.style.flex = p.r + ' 1 0'; im.style.aspectRatio = p.r; pw.append(im); }); pw.hidden = false; } else { pw.hidden = true; }
   const a = document.getElementById('noteLink');
   if(it.link){ a.href = it.link; a.textContent = it.linkText || 'Open it \u2192'; a.hidden = false; } else { a.hidden = true; }
   overlay.classList.add('on'); closeBtn.focus();
