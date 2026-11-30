@@ -6,97 +6,68 @@
 <title>Twenty-Four Days of Us</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: tender, playful, a love note — few hues, warm detail, lots of air.
-   IDEA: a real paper advent calendar hung on a pine-green wall, 24 little doors that swing open.
-   PICTURE: the calendar itself, topped with a snowy hillside and a lit cottage window.
-   COLOUR and TYPE: pine green ground, snow-white and cranberry doors, warm candle-gold accent; Caveat handwriting, Fraunces numbers, Nunito body.
-   LAYOUT: modest title, then the board (6×4, 4×6 on phones), a note card opens over it. */
-:root{color-scheme:dark;--bg:#0e3a2d;--bg2:#0a2c22;--ink:#fdf8f1;--soft:#cfe0d6;--snow:#fbf7f0;--berry:#c8233b;--berry2:#9e1a2d;--gold:#f4c76b;--paper:#fffaf2;--pink:#f6d9dc}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: minimal, playful, warm — a printed wall calendar.
+   IDEA: a white sheet ruled into a 4×6 grid, each day a number sitting on a flat coloured dot.
+   PICTURE: the grid itself.
+   COLOUR and TYPE: white paper, black rules, eight flat poster colours; Inter throughout.
+   LAYOUT: title, one line of status, the grid, a plain note card that opens over it. */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--muted:#6b6b6b;
+  --red:#f2401f;--orange:#f7931e;--yellow:#ffd200;--lime:#c9c91a;--green:#1e9e57;--blue:#79c6ee;--pink:#f8c5da;--tan:#bfa07e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#145040 0%,var(--bg) 45%,var(--bg2) 100%) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-.wrap{max-width:980px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,14px) 40px}
-header{text-align:center;margin-bottom:18px}
-h1{font:700 clamp(38px,7vw,58px)/1.05 Caveat,cursive;margin:0;text-wrap:balance;color:var(--snow)}
-.sub{margin:6px 0 0;color:var(--soft);font-size:17px}
-.status{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;background:rgba(244,199,107,.14);color:var(--gold);font-weight:700;font-size:15px}
-.peek{display:block;margin:10px auto 0;max-width:520px;font-size:14px;color:var(--pink)}
-.board{position:relative;background:linear-gradient(#7a4a2a,#5e381f);padding:14px;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12)}
-.scene{display:block;width:100%;height:auto;border-radius:10px 10px 0 0}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:12px;background:#123f32;border-radius:0 0 10px 10px}
-.cell{position:relative;aspect-ratio:1/1.1;perspective:700px}
-.inside{position:absolute;inset:0;border-radius:8px;background:radial-gradient(circle at 50% 40%,#fff6dc,#f3d08a);box-shadow:inset 0 3px 10px rgba(0,0,0,.35);display:grid;place-items:center;align-content:center;gap:2px;color:#7a2a1a;font:700 15px Caveat,cursive}
-.inside svg{width:38%;height:auto}
-.door{position:absolute;inset:0;border:0;border-radius:8px;cursor:pointer;transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.2,1);backface-visibility:visible;display:grid;place-items:center;font:800 clamp(22px,4.2vw,38px)/1 Fraunces,Georgia,serif;padding:0;box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.18);-webkit-tap-highlight-color:transparent}
-.door::after{content:"";position:absolute;right:9%;top:50%;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5}
-.d0{background:var(--snow);color:var(--berry2)}
-.d1{background:var(--berry);color:var(--snow)}
-.d2{background:#1d5a47;color:var(--gold)}
-.door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.cell.open .door{transform:rotateY(-112deg);box-shadow:none;filter:brightness(.8)}
-.cell.locked .door{cursor:default}
-.cell.today .door{box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(244,199,107,.6)}
-.shake{animation:shake .45s}
-@keyframes shake{20%,60%{transform:rotate(-4deg)}40%,80%{transform:rotate(4deg)}}
-.overlay{position:fixed;inset:0;background:rgba(5,20,15,.72);display:none;place-items:center;padding:18px;z-index:10}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,16px) 40px}
+h1{font-weight:400;font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.status{margin:12px 0 28px;font-size:17px;color:var(--muted)}
+.status b{color:var(--ink);font-weight:500}
+.peek{margin:-16px 0 24px;font-size:14px;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ink)}
+.cell{position:relative;background:var(--bg);aspect-ratio:1/1;border:0;padding:0;margin:0;cursor:pointer;display:grid;place-items:center;font:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.dot{position:absolute;width:64%;aspect-ratio:1;border-radius:50%;background:var(--c);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.num{position:relative;font-size:clamp(26px,6.4vw,46px);font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cell:hover .dot{transform:scale(1.06)}
+.cell.locked{cursor:default}
+.cell.locked:hover .dot{transform:none}
+.cell.open .dot{transform:scale(.2) translate(150%,-150%)}
+.cell.open:hover .dot{transform:scale(.24) translate(150%,-150%)}
+.cell.today .dot{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.cell:focus-visible{outline:3px solid var(--ink);outline-offset:-6px;z-index:1}
+.shake .dot{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6%)}75%{transform:translateX(6%)}}
+footer{margin-top:22px;font-size:13px;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:rgba(255,255,255,.86);display:none;place-items:center;padding:18px;z-index:10}
 .overlay.on{display:grid}
-.note{position:relative;width:min(460px,100%);background:var(--paper);color:#2b1d14;border-radius:14px;padding:34px 28px 26px;box-shadow:0 30px 80px rgba(0,0,0,.5);background-image:repeating-linear-gradient(transparent 0 31px,rgba(200,35,59,.12) 31px 32px)}
-.note .day{font:800 15px Fraunces,serif;color:var(--berry);letter-spacing:.02em}
-.note .kind{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--pink);color:var(--berry2);font:700 13px Nunito,sans-serif}
-.note h2{font:700 34px/1.1 Caveat,cursive;margin:10px 0 8px}
-.note p{font:600 25px/1.3 Caveat,cursive;margin:0}
-.note a.link{display:inline-block;margin-top:14px;color:var(--berry);font-weight:700}
-.close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font:400 28px/1 Nunito,sans-serif;color:#7a5a48;cursor:pointer;border-radius:50%}
-.close:focus-visible{outline:3px solid var(--berry)}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--paper);color:#2b1d14;padding:10px 18px;border-radius:999px;font-weight:700;transition:.3s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4);white-space:nowrap;z-index:20}
+.note{position:relative;width:min(440px,100%);background:#fff;border:1px solid var(--ink);padding:28px 26px 30px}
+.note .top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.badge{width:56px;height:56px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:22px;flex:none}
+.meta{font-size:14px;color:var(--muted);line-height:1.35}
+.meta b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.note h2{font-weight:500;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
+.note p{font-size:18px;line-height:1.5;margin:0}
+.note a.link{display:inline-block;margin-top:16px;color:var(--ink);font-weight:500}
+.close{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;font:300 28px/1 Inter,sans-serif;color:var(--ink);cursor:pointer}
+.close:focus-visible{outline:2px solid var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;transition:.25s;pointer-events:none;white-space:nowrap;z-index:20}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-footer{text-align:center;margin-top:22px;color:var(--soft);font-size:13px}
-@media(max-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px}.board{padding:8px}.note{padding:30px 20px 22px}.note p{font-size:23px}}
-@media(prefers-reduced-motion:reduce){.door{transition:none}.shake{animation:none}}
+@media(prefers-reduced-motion:reduce){.dot{transition:none}.shake .dot{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>Twenty-four days of us</h1>
-    <p class="sub">One little door every morning until Christmas.</p>
-    <span class="status" id="status"></span>
-    <span class="peek" id="peek" hidden>Preview mode: every door is unlocked and nothing is remembered. Remove <b>#peek</b> from the link before you send it.</span>
-  </header>
-
-  <div class="board">
-    <svg class="scene" viewBox="0 0 900 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2b3a"/><stop offset="1" stop-color="#1c4d5c"/></linearGradient>
-        <g id="tree"><path d="M0-46 L16-14 H8 L22 12 H-22 L-8-14 H-16Z" fill="#164a3a"/><path d="M0-46 L16-14 H8 L22 12 H-22 L-8-14 H-16Z" fill="#fff" opacity=".18" transform="translate(0,-2) scale(.6,.25)"/><rect x="-3" y="12" width="6" height="8" fill="#4a2c18"/></g>
-        <circle id="f" r="2" fill="#fff"/>
-      </defs>
-      <rect width="900" height="150" fill="url(#sky)"/>
-      <circle cx="770" cy="38" r="20" fill="#fdf3d6"/><circle cx="780" cy="32" r="18" fill="#164452" opacity=".9"/>
-      <g opacity=".8"><use href="#f" x="60" y="30"/><use href="#f" x="140" y="60"/><use href="#f" x="230" y="22"/><use href="#f" x="330" y="50"/><use href="#f" x="420" y="18"/><use href="#f" x="520" y="44"/><use href="#f" x="610" y="26"/><use href="#f" x="690" y="70"/><use href="#f" x="850" y="56"/><use href="#f" x="20" y="80"/></g>
-      <path d="M0 110 Q150 70 320 100 T640 92 T900 98 V150 H0Z" fill="#dfe9ec"/>
-      <path d="M0 128 Q200 100 420 124 T900 118 V150 H0Z" fill="#fbf7f0"/>
-      <use href="#tree" x="90" y="98"/><use href="#tree" x="128" y="106" transform="translate(128 106) scale(.7) translate(-128 -106)"/>
-      <use href="#tree" x="610" y="92"/><use href="#tree" x="840" y="100"/><use href="#tree" x="805" y="108" transform="translate(805 108) scale(.75) translate(-805 -108)"/>
-      <g transform="translate(400 70)">
-        <path d="M-6 30 L40-6 L86 30Z" fill="#fbf7f0"/><rect x="2" y="26" width="76" height="44" fill="#9e1a2d"/>
-        <rect x="16" y="38" width="16" height="16" rx="2" fill="#f4c76b"/><rect x="48" y="38" width="16" height="16" rx="2" fill="#f4c76b"/>
-        <circle cx="24" cy="46" r="18" fill="#f4c76b" opacity=".18"/><circle cx="56" cy="46" r="18" fill="#f4c76b" opacity=".18"/>
-        <rect x="60" y="2" width="9" height="18" fill="#5e381f"/>
-      </g>
-    </svg>
-    <div class="grid" id="grid"></div>
-  </div>
-
+  <h1>Twenty-four days of us</h1>
+  <p class="status" id="status"></p>
+  <p class="peek" id="peek" hidden>Preview mode: every door is unlocked and nothing is remembered. Remove #peek from the link before you send it.</p>
+  <div class="grid" id="grid"></div>
   <footer>Sample notes for now: these are placeholders to swap for your own.</footer>
 </div>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
   <div class="note">
     <button class="close" id="close" aria-label="Close">×</button>
-    <span class="day" id="noteDay"></span><span class="kind" id="noteKind"></span>
+    <div class="top"><span class="badge" id="badge"></span><span class="meta" id="meta"></span></div>
     <h2 id="noteTitle"></h2>
     <p id="noteText"></p>
     <a class="link" id="noteLink" target="_blank" rel="noopener" hidden>Open it →</a>
@@ -108,6 +79,7 @@ footer{text-align:center;margin-top:22px;color:var(--soft);font-size:13px}
 {
 const YEAR = 2026;
 const TZ = 'Europe/Budapest';
+const COLORS = ['--red','--blue','--yellow','--pink','--green','--orange','--tan','--lime'];
 // Edit the notes here. kind: "A note" | "A coupon" | "A memory" | "A little mission". link is optional.
 const DAYS = [
  {kind:'A note', title:'Day one', text:'I made you a calendar instead of buying one with chocolate in it, so every morning until Christmas you get a little piece of me. (There may also be chocolate.)'},
@@ -135,45 +107,52 @@ const DAYS = [
  {kind:'A memory', title:'Favourite moment', text:'Tomorrow is the big one. Tonight, let’s each say our favourite moment of this year.'},
  {kind:'A note', title:'Merry Christmas', text:'Twenty-four doors, and the best thing behind all of them is you. Thank you for this year. Here’s to the next one.'}
 ];
-const ORDER = [17,4,22,9,1,13,20,6,11,24,3,15,8,19,2,12,23,7,16,5,21,10,14,18];
 const KEY = 'advent-'+YEAR+'-opened';
 const peek = location.hash === '#peek';
 
 const [y,m,d] = new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
 const todayN = (y===YEAR && m===12) ? Math.min(d,24) : (y>YEAR ? 24 : 0);
+const isToday = n => !peek && y===YEAR && m===12 && d===n;
 const unlocked = n => peek || n <= todayN;
+const color = n => `var(${COLORS[(n-1)%COLORS.length]})`;
 
 let opened = new Set();
 if(!peek){ try{ opened = new Set(JSON.parse(localStorage.getItem(KEY)||'[]')); }catch(e){} }
 const save = () => { if(peek) return; try{ localStorage.setItem(KEY, JSON.stringify([...opened])); }catch(e){} };
 
-const heart = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 2.6 11.6A5.6 5.6 0 0 1 12 3.8a5.6 5.6 0 0 1 9.4 7.8Z" fill="#c8233b"/></svg>';
 const grid = document.getElementById('grid');
-grid.innerHTML = ORDER.map((n,i) => {
-  const cls = ['cell', unlocked(n)?'':'locked', opened.has(n)?'open':'', (!peek && n===todayN && y===YEAR && m===12 && d<=24 && !opened.has(n))?'today':''].join(' ');
-  return `<div class="${cls}" data-n="${n}"><div class="inside">${heart}<span>Day ${n}</span></div><button class="door d${i%3}" aria-label="Door ${n}${unlocked(n)?'':', still locked'}">${n}</button></div>`;
+grid.innerHTML = DAYS.map((_,i) => {
+  const n = i+1;
+  const cls = ['cell', unlocked(n)?'':'locked', opened.has(n)?'open':'', isToday(n)&&!opened.has(n)?'today':''].join(' ');
+  return `<button class="${cls}" data-n="${n}" style="--c:${color(n)}" aria-label="Day ${n}${unlocked(n)?'':', still locked'}"><span class="dot"></span><span class="num">${n}</span></button>`;
 }).join('');
 
 const statusEl = document.getElementById('status');
-if(peek){ statusEl.textContent = 'Preview: all 24 doors unlocked'; document.getElementById('peek').hidden = false; }
-else if(todayN===0){ statusEl.textContent = 'The first door opens on 1 December'; }
-else if(todayN>=24){ statusEl.textContent = 'Merry Christmas! Every door is open'; }
-else { statusEl.textContent = opened.has(todayN) ? `Door ${todayN} opened. See you tomorrow` : `Door ${todayN} is ready for you`; }
+function setStatus(){
+  if(peek){ statusEl.textContent = 'Preview: all 24 days unlocked.'; return; }
+  if(todayN===0){ statusEl.innerHTML = 'The first day opens on <b>1 December</b>.'; return; }
+  if(todayN>=24){ statusEl.innerHTML = '<b>Merry Christmas.</b> Every day is open.'; return; }
+  statusEl.innerHTML = opened.has(todayN) ? `Day ${todayN} opened. <b>See you tomorrow.</b>` : `<b>Day ${todayN}</b> is waiting for you.`;
+}
+setStatus();
+if(peek) document.getElementById('peek').hidden = false;
 
 const overlay = document.getElementById('overlay');
 const closeBtn = document.getElementById('close');
-let lastDoor = null;
+let last = null;
 function show(n){
   const it = DAYS[n-1];
-  document.getElementById('noteDay').textContent = n + ' December';
-  document.getElementById('noteKind').textContent = it.kind;
+  const b = document.getElementById('badge'); b.style.setProperty('--c', color(n)); b.textContent = n;
+  document.getElementById('meta').innerHTML = '<b></b>';
+  document.querySelector('#meta b').textContent = n + ' December';
+  document.getElementById('meta').append(it.kind);
   document.getElementById('noteTitle').textContent = it.title;
   document.getElementById('noteText').textContent = it.text;
   const a = document.getElementById('noteLink');
   if(it.link){ a.href = it.link; a.hidden = false; } else { a.hidden = true; }
   overlay.classList.add('on'); closeBtn.focus();
 }
-function hide(){ overlay.classList.remove('on'); if(lastDoor) lastDoor.focus(); }
+function hide(){ overlay.classList.remove('on'); if(last) last.focus(); }
 closeBtn.addEventListener('click', hide);
 overlay.addEventListener('click', e => { if(e.target===overlay) hide(); });
 document.addEventListener('keydown', e => { if(e.key==='Escape' && overlay.classList.contains('on')) hide(); });
@@ -185,18 +164,17 @@ function say(msg){ toast.textContent = msg; toast.classList.add('on'); clearTime
 grid.addEventListener('click', e => {
   const cell = e.target.closest('.cell'); if(!cell) return;
   const n = Number(cell.dataset.n);
-  lastDoor = cell.querySelector('.door');
+  last = cell;
   if(!unlocked(n)){
     cell.classList.remove('shake'); void cell.offsetWidth; cell.classList.add('shake');
-    say(`Patience! Door ${n} opens on ${n} December`);
+    say(`Patience! Day ${n} opens on ${n} December`);
     return;
   }
   if(cell.classList.contains('open')){ show(n); return; }
   cell.classList.add('open'); cell.classList.remove('today');
-  opened.add(n); save();
-  if(!peek && n===todayN) statusEl.textContent = `Door ${n} opened. See you tomorrow`;
+  opened.add(n); save(); setStatus();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(()=>show(n), reduce ? 0 : 650);
+  setTimeout(()=>show(n), reduce ? 0 : 450);
 });
 }
 </script>
