@@ -20,6 +20,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,16px) 40px}
+header,footer,.peek{text-align:center}
 h1{font-weight:400;font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .status{margin:12px 0 28px;font-size:17px;color:var(--muted)}
 .status b{color:var(--ink);font-weight:500}
@@ -58,11 +59,13 @@ footer{margin-top:22px;font-size:13px;color:var(--muted)}
 </head>
 <body>
 <div class="wrap">
+  <header>
   <h1>Mario’s advent calendar</h1>
-  <p class="status" id="status"></p>
+  <p class="status">You can not eat this all at once!</p>
+  </header>
   <p class="peek" id="peek" hidden>Preview mode: every door is unlocked and nothing is remembered. Remove #peek from the link before you send it.</p>
   <div class="grid" id="grid"></div>
-  <footer>Sample notes for now: these are placeholders to swap for your own.</footer>
+  <footer>I love you!</footer>
 </div>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
@@ -84,7 +87,7 @@ const TZ = 'Europe/Budapest';
 const COLORS = ['--red','--blue','--yellow','--pink','--green','--orange','--tan','--lime'];
 // Edit the notes here. kind: "A note" | "A coupon" | "A memory" | "A little mission". link and photo (e.g. 'images/day2.jpg') are optional.
 const DAYS = [
- {kind:'A memory', title:'Our first photo', text:'I think this is the first photo about us together. I\u2019m very glad that I invited you to our roof and to my life!', photo:'images/day1.jpg'},
+ {kind:'A memory', title:'First', text:'I think this is the first photo about us together. I\u2019m very glad that I invited you to our roof and to my life!', photo:'images/day1.jpg'},
  {kind:'A coupon', title:'Breakfast in bed', text:'Good for one breakfast in bed, cooked by me, any weekend in December.'},
  {kind:'A memory', title:'Our first date', text:'Tonight, tell me what you remember about our first date and I’ll tell you mine. Let’s see whose version is more flattering.'},
  {kind:'A little mission', title:'Worst selfie', text:'Send me the worst selfie you can take today. I’ll send one back.'},
@@ -129,14 +132,6 @@ grid.innerHTML = DAYS.map((_,i) => {
   return `<button class="${cls}" data-n="${n}" style="--c:${color(n)}" aria-label="Day ${n}${unlocked(n)?'':', still locked'}"><span class="dot"></span><span class="num">${n}</span></button>`;
 }).join('');
 
-const statusEl = document.getElementById('status');
-function setStatus(){
-  if(peek){ statusEl.textContent = 'Preview: all 24 days unlocked.'; return; }
-  if(todayN===0){ statusEl.innerHTML = 'The first day opens on <b>1 December</b>.'; return; }
-  if(todayN>=24){ statusEl.innerHTML = '<b>Merry Christmas.</b> Every day is open.'; return; }
-  statusEl.innerHTML = opened.has(todayN) ? `Day ${todayN} opened. <b>See you tomorrow.</b>` : `<b>Day ${todayN}</b> is waiting for you.`;
-}
-setStatus();
 if(peek) document.getElementById('peek').hidden = false;
 
 const overlay = document.getElementById('overlay');
@@ -176,7 +171,7 @@ grid.addEventListener('click', e => {
   }
   if(cell.classList.contains('open')){ show(n); return; }
   cell.classList.add('open'); cell.classList.remove('today');
-  opened.add(n); save(); setStatus();
+  opened.add(n); save();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(()=>show(n), reduce ? 0 : 450);
 });
