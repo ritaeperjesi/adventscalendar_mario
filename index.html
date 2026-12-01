@@ -180,15 +180,22 @@ document.addEventListener('keydown', e => {
 });
 
 const NOPE = [
-  'You need to time-travel to open that, my friend.',
-  '“Not today.” – read this in the voice of a Berghain bouncer.',
-  'Nice try.'
+  n => `Patience! Day ${n} opens on ${n} December.`,
+  () => 'You need to time-travel to open that, my friend.',
+  () => '\u201cNot today.\u201d \u2013 read this in the voice of a Berghain bouncer.',
+  () => 'Nice try.',
+  () => 'Patience. (Imagine Axl Rose whistling the intro.)',
+  () => 'Wait for it\u2026',
+  () => 'Not today, buddy\u2026',
+  () => 'Come back tomorrow!',
+  () => 'Nice try\u2026 Muhahahahaha.',
+  () => 'Unlike Eminem, you get more than one shot. But this is not the moment. Let it go for today, bro. Yo.'
 ];
 let lastNope = -1;
-function pickNope(){ let i; do { i = Math.floor(Math.random()*NOPE.length); } while(NOPE.length > 1 && i === lastNope); lastNope = i; return NOPE[i]; }
+function pickNope(n){ let i; do { i = Math.floor(Math.random()*NOPE.length); } while(NOPE.length > 1 && i === lastNope); lastNope = i; return NOPE[i](n); }
 const toast = document.getElementById('toast');
 let tt;
-function say(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove('on'), 2200); }
+function say(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove('on'), Math.min(6000, 1600 + msg.length*45)); }
 
 grid.addEventListener('click', e => {
   const cell = e.target.closest('.cell'); if(!cell) return;
@@ -196,7 +203,7 @@ grid.addEventListener('click', e => {
   last = cell;
   if(!unlocked(n)){
     cell.classList.remove('shake'); void cell.offsetWidth; cell.classList.add('shake');
-    say(pickNope());
+    say(pickNope(n));
     return;
   }
   if(cell.classList.contains('open')){ show(n); return; }
